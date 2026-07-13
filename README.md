@@ -1,7 +1,7 @@
 <p align="right"><b>🇬🇧 English</b> · <a href="README.ru.md">🇷🇺 Русский</a></p>
 
 <p align="center">
-  <img src="assets/banner.svg" alt="HAPP VPN — Distributed VPN Platform" width="100%"/>
+  <img src="assets/banner.png" alt="HAPP VPN — Distributed VPN Platform" width="100%"/>
 </p>
 
 <h1 align="center">HAPP VPN — Distributed VPN Platform</h1>
