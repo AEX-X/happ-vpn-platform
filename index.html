@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>HAPP VPN</title>
+    <!-- Telegram WebApp SDK remains here to load before the local JS modules -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script type="module" crossorigin src="/Program%20Files/Git/happ-vpn-platform/assets/index-290e655a.js"></script>
+  <link rel="stylesheet" href="/Program%20Files/Git/happ-vpn-platform/assets/index-88679b34.css">
+</head>
+
+<body>
+    <div id="app-loading-overlay" class="app-loading-overlay" aria-busy="true" role="status"
+        aria-live="polite">
+        <div class="app-loading-spinner"></div>
+    </div>
+    <div id="app-error-banner" class="app-error-banner" hidden role="alert"></div>
+    <canvas id="nebulaCanvas"></canvas>
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+    <div id="app" class="layout-top">
+        <!-- Content Area -->
+        <main class="content">
+
+            <!-- PAGE 1: Главная (Home) -->
+            <div id="page-home" class="page active">
+                <div class="topbar">
+                    <div class="topbar-title">HAPP VPN</div>
+                    <div class="badge free">FREE</div>
+                </div>
+
+                <div class="card hero-home">
+                    <div class="hero-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                    </div>
+                    <div class="hero-status" data-bind="heroStatus">АКТИВЕН</div>
+                    <div class="hero-time" data-bind="keysList.0.daysLabel">7 дней</div>
+                    <div class="hero-key" data-bind="activeConnectionKey">vless://abc1234567890abcdef@de-server-01.happ.pw:443</div>
+                </div>
+
+                <button type="button" class="btn primary" data-nav="connect">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                    Подключить VPN
+                </button>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Трафик</div>
+                        <div class="stat-val"
+                            style="display:flex; justify-content:center; align-items:center; height: 100%; overflow: visible;">
+                            <div class="infinity-container" style="overflow: visible;">
+                                <svg class="infinity-svg" viewBox="0 0 60 30" style="overflow: visible;">
+                                    <path class="inf-path inf-light inf-glow"
+                                        d="M30,15c0,0-4.5-9-11-9s-11,4.5-11,9s4.5,9,11,9s11-9,11-9s4.5-9,11-9s11,4.5,11,9s-4.5,9-11,9S30,15,30,15z" />
+                                    <path class="inf-path inf-light"
+                                        d="M30,15c0,0-4.5-9-11-9s-11,4.5-11,9s4.5,9,11,9s11-9,11-9s4.5-9,11-9s11,4.5,11,9s-4.5,9-11,9S30,15,30,15z" />
+                                    <path class="inf-path inf-dark inf-glow"
+                                        d="M30,15c0,0-4.5-9-11-9s-11,4.5-11,9s4.5,9,11,9s11-9,11-9s4.5-9,11-9s11,4.5,11,9s-4.5,9-11,9S30,15,30,15z" />
+                                    <path class="inf-path inf-dark"
+                                        d="M30,15c0,0-4.5-9-11-9s-11,4.5-11,9s4.5,9,11,9s11-9,11-9s4.5-9,11-9s11,4.5,11,9s-4.5,9-11,9S30,15,30,15z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="position: relative; overflow: visible;">
+                        <div class="stat-label">Устройства</div>
+                        <div class="stat-val"
+                            style="display:flex; justify-content:center; align-items:center; height: 100%;">
+                            <div class="network-container">
+                                <svg class="network-svg" viewBox="0 0 80 80">
+                                    <line class="conn-line conn-active" x1="40" y1="40" x2="40" y2="5" />
+                                    <line class="conn-line conn-active" x1="40" y1="40" x2="72" y2="28" />
+                                    <line class="conn-line conn-active" x1="40" y1="40" x2="64" y2="64" />
+                                    <line class="conn-line" x1="40" y1="40" x2="16" y2="64" />
+                                    <line class="conn-line" x1="40" y1="40" x2="8" y2="28" />
+                                    <g>
+                                        <circle class="node-wave" cx="40" cy="40" r="4">
+                                            <animate attributeName="r" from="4" to="22" dur="3s"
+                                                repeatCount="indefinite" />
+                                            <animate attributeName="opacity" from="0.8" to="0" dur="3s"
+                                                repeatCount="indefinite" />
+                                        </circle>
+                                        <circle class="node-wave" cx="40" cy="40" r="4">
+                                            <animate attributeName="r" from="4" to="22" dur="3s" begin="1.5s"
+                                                repeatCount="indefinite" />
+                                            <animate attributeName="opacity" from="0.8" to="0" dur="3s" begin="1.5s"
+                                                repeatCount="indefinite" />
+                                        </circle>
+                                        <circle class="node-main" cx="40" cy="40" r="4" />
+                                    </g>
+                                    <rect class="device-icon device-active" x="35" y="2" width="10" height="18"
+                                        rx="2" />
+                                    <rect class="device-icon device-active" x="66" y="20" width="10" height="18" rx="2"
+                                        transform="rotate(45, 71, 29)" />
+                                    <rect class="device-icon device-active" x="60" y="58" width="10" height="18" rx="2"
+                                        transform="rotate(135, 65, 67)" />
+                                    <rect class="device-icon" x="10" y="58" width="10" height="18" rx="2"
+                                        transform="rotate(-135, 15, 67)" />
+                                    <rect class="device-icon" x="4" y="20" width="10" height="18" rx="2"
+                                        transform="rotate(-45, 9, 29)" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="nexus-count-badge" data-bind="deviceCount">3</div>
+                    </div>
+                    <div class="stat-card" style="position: relative; overflow: visible;">
+                        <div class="stat-label">Рефералы</div>
+                        <div class="stat-val" style="display:flex; justify-content:center; align-items:center; height: 100%;">
+                            <div id="referral-nexus" class="referral-user-group"></div>
+                        </div>
+                        <div class="nexus-count-badge" data-bind="referralCount">4</div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- PAGE 2: Подключить (Connect) -->
+            <div id="page-connect" class="page">
+                <div class="topbar">
+                    <div class="topbar-title">Подключить VPN</div>
+                    <div class="badge" style="background: rgba(255,255,255,0.06); color: var(--text-dim)"><span data-bind="keysCountLabel">2 ключа</span></div>
+                </div>
+
+                <div class="section-title">FREE</div>
+                <div class="key-card">
+                    <div class="kc-header">
+                        <div class="badge green">FREE</div>
+                        <div class="kc-time" data-bind="keysList.0.daysLabel">7 дней</div>
+                    </div>
+                    <div class="kc-key-str" data-bind="keysList.0.preview">vless://abc1234567890abcdef@de-se...</div>
+                    <div class="kc-actions">
+                        <button type="button" class="btn-sm btn-copy" data-action="copyKey" data-key-index="0">📋 Скопировать</button>
+                        <button type="button" class="btn-sm btn-qr" data-action="mockAlert" data-message="QR-код">⬛ QR-код</button>
+                    </div>
+                </div>
+
+                <div class="section-title">PREMIUM</div>
+                <div class="key-card premium">
+                    <div class="kc-header">
+                        <div class="badge pro">PREMIUM</div>
+                        <div class="kc-time" data-bind="keysList.1.daysLabel">30 дней</div>
+                    </div>
+                    <div class="kc-key-str" data-bind="keysList.1.preview">vless://prem9876543210zyxwvu@jp...</div>
+                    <div class="kc-actions">
+                        <button type="button" class="btn-sm btn-copy" data-action="copyKey" data-key-index="1">📋 Скопировать</button>
+                        <button type="button" class="btn-sm btn-qr" data-action="mockAlert" data-message="QR-код">⬛ QR-код</button>
+                    </div>
+                </div>
+
+                <div style="margin-top: 32px;">
+                    <button type="button" class="btn primary" data-action="mockAlert" data-message="Покупка нового ключа">+ Подключить VPN (новый
+                        ключ)</button>
+                    <button type="button" class="btn outline" data-action="mockAlert" data-message="Запрос бесплатного ключа">Бесплатный ключ на 7
+                        дней</button>
+                </div>
+            </div>
+
+
+            <!-- PAGE 3: Серверы (Servers) -->
+            <div id="page-servers" class="page">
+                <div class="topbar">
+                    <div class="topbar-title">Серверы</div>
+                    <div class="badge green"><span data-bind="serversOnlineBadge">8 онлайн</span></div>
+                </div>
+
+                <div class="map-section">
+                    <!-- 3D Interactive Globe Container -->
+                    <div id="globeViz"></div>
+                </div>
+
+                <div class="server-list" id="server-list-root"></div>
+            </div>
+
+
+            <!-- PAGE 4: Рефералы (Ref) -->
+            <div id="page-ref" class="page">
+                <div class="topbar">
+                    <div class="topbar-title">Рефералы</div>
+                </div>
+
+                <div class="card ref-hero">
+                    <div class="ref-hero-label">ПРИГЛАШЕНО</div>
+                    <div class="ref-hero-val" data-bind="refHeroVal">4 друга</div>
+                    <div class="ref-hero-sub">Ты получил <span data-bind="refBonusDays">+8 дней</span> бесплатно</div>
+                </div>
+
+                <div class="card">
+                    <div class="hw-title">Как работает</div>
+                    <div class="hw-step">
+                        <div class="hw-step-num">1</div>
+                        <div class="hw-step-text">Поделись своей ссылкой с другом</div>
+                    </div>
+                    <div class="hw-step">
+                        <div class="hw-step-num">2</div>
+                        <div class="hw-step-text">Друг запускает приложение первый раз</div>
+                    </div>
+                    <div class="hw-step">
+                        <div class="hw-step-num">3</div>
+                        <div class="hw-step-text">Оба получают +2 дня бесплатно</div>
+                    </div>
+                </div>
+
+                <div class="ref-link-label">ТВОЯ ССЫЛКА</div>
+                <div class="ref-link-block">
+                    <div class="ref-link-val" data-bind="refLink">t.me/happvpn_bot?start=usr_48392</div>
+                    <button type="button" class="ref-link-btn" data-action="mockAlert" data-message="Ссылка скопирована">Копировать</button>
+                </div>
+
+                <button type="button" class="btn primary" data-action="mockAlert" data-message="Поделиться">
+                    <svg viewBox="0 0 24 24" style="stroke: white; fill: none; stroke-width: 2;">
+                        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                        <polyline points="16 6 12 2 8 6"></polyline>
+                        <line x1="12" y1="2" x2="12" y2="15"></line>
+                    </svg>
+                    Поделиться ссылкой
+                </button>
+            </div>
+
+
+            <div id="page-support" class="page">
+                <div class="topbar">
+                    <div class="topbar-title">Помощь и настройка</div>
+                </div>
+
+                <div class="support-item" data-action="mockAlert" data-message="Открыть чат">
+                    <div class="sup-icon" style="background: var(--accent);">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                        </svg>
+                    </div>
+                    <div class="sup-info">
+                        <div class="sup-name">Написать в чат</div>
+                        <div class="sup-sub">Ответим в течение часа</div>
+                    </div>
+                    <div class="sup-arrow">›</div>
+                </div>
+
+                <div class="support-item" data-action="mockAlert" data-message="Инструкция">
+                    <div class="sup-icon" style="background: var(--green);">
+                        <svg viewBox="0 0 24 24">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                    </div>
+                    <div class="sup-info">
+                        <div class="sup-name">Инструкция по установке</div>
+                        <div class="sup-sub">iOS, Android, Windows, Mac</div>
+                    </div>
+                    <div class="sup-arrow">›</div>
+                </div>
+
+                <div class="support-item" data-action="mockAlert" data-message="FAQ">
+                    <div class="sup-icon" style="background: #EF9F27;">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </div>
+                    <div class="sup-info">
+                        <div class="sup-name">FAQ</div>
+                        <div class="sup-sub">Часто задаваемые вопросы</div>
+                    </div>
+                    <div class="sup-arrow">›</div>
+                </div>
+
+                <div class="support-item" data-action="mockAlert" data-message="Канал">
+                    <div class="sup-icon" style="background: #D4537E;">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2l10 6.5v7L12 22 2 15.5v-7L12 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="sup-info">
+                        <div class="sup-name">Канал новостей</div>
+                        <div class="sup-sub">Обновления и акции</div>
+                    </div>
+                    <div class="sup-arrow">›</div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-nav="home" id="nav-home">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <div class="nav-text">Главная</div>
+            </div>
+            <div class="nav-item" data-nav="ref" id="nav-ref">
+                <svg viewBox="0 0 24 24">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <div class="nav-text">Рефералы</div>
+            </div>
+
+            <!-- Center Button -->
+            <div class="nav-item-center" data-nav="connect">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                <div class="nav-text">VPN</div>
+            </div>
+
+            <div class="nav-item" data-nav="servers" id="nav-servers">
+                <svg viewBox="0 0 24 24">
+                    <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                    <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                    <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                    <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                </svg>
+                <div class="nav-text">Серверы</div>
+            </div>
+            <div class="nav-item" data-nav="support" id="nav-support">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                <div class="nav-text">Помощь и установка</div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Vite entry point -->
+    
+</body>
+
+</html>
