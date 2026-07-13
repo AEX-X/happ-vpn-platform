@@ -1,0 +1,108 @@
+{
+  "vpn_active": true,
+  "hero_status": "АКТИВЕН",
+  "active_connection_key": "vless://abc1234567890abcdef@de-server-01.happ.pw:443",
+  "keys": [
+    {
+      "tier": "free",
+      "days_label": "7 дней",
+      "preview": "vless://abc1234567890abcdef@de-se..."
+    },
+    {
+      "tier": "premium",
+      "days_label": "30 дней",
+      "preview": "vless://prem9876543210zyxwvu@jp..."
+    }
+  ],
+  "device_count": 3,
+  "referral_count": 4,
+  "ref_hero_val": "4 друга",
+  "ref_bonus_days": "+8 дней",
+  "ref_link": "t.me/happvpn_bot?start=usr_stub",
+  "servers_online_badge": "8 онлайн",
+  "servers": [
+    {
+      "id": "de",
+      "flag_emoji": "🇩🇪",
+      "name": "Германия",
+      "ping_ms": 12,
+      "pro": false,
+      "online": true,
+      "lat": 51.16,
+      "lng": 10.45
+    },
+    {
+      "id": "nl",
+      "flag_emoji": "🇳🇱",
+      "name": "Нидерланды",
+      "ping_ms": 18,
+      "pro": false,
+      "online": true,
+      "lat": 52.13,
+      "lng": 5.29
+    },
+    {
+      "id": "us",
+      "flag_emoji": "🇺🇸",
+      "name": "США",
+      "ping_ms": 89,
+      "pro": false,
+      "online": true,
+      "lat": 37.09,
+      "lng": -95.71
+    },
+    {
+      "id": "fr",
+      "flag_emoji": "🇫🇷",
+      "name": "Франция",
+      "ping_ms": 22,
+      "pro": false,
+      "online": true,
+      "lat": 46.23,
+      "lng": 2.21
+    },
+    {
+      "id": "gb",
+      "flag_emoji": "🇬🇧",
+      "name": "Великобритания",
+      "ping_ms": 35,
+      "pro": false,
+      "online": true,
+      "lat": 54.7,
+      "lng": -3.43
+    },
+    {
+      "id": "jp",
+      "flag_emoji": "🇯🇵",
+      "name": "Япония",
+      "ping_ms": 142,
+      "pro": true,
+      "online": true,
+      "lat": 36.2,
+      "lng": 138.25
+    },
+    {
+      "id": "sg",
+      "flag_emoji": "🇸🇬",
+      "name": "Сингапур",
+      "ping_ms": 110,
+      "pro": true,
+      "online": true,
+      "lat": 1.35,
+      "lng": 103.81
+    },
+    {
+      "id": "ca",
+      "flag_emoji": "🇨🇦",
+      "name": "Канада",
+      "ping_ms": 95,
+      "pro": true,
+      "online": true,
+      "lat": 56.13,
+      "lng": -106.34
+    }
+  ],
+  "billing": {
+    "enabled": false
+  }
+}

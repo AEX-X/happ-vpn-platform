@@ -1,0 +1,5 @@
+.env
+happ_local.db
+__pycache__/
+*.pyc
+.venv/
