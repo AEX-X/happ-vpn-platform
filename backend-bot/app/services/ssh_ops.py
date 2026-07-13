@@ -105,7 +105,7 @@ async def write_files_on_conn(
                     await remote_file.write(content)
                 continue
 
-            temp_path = f"/tmp/codex-upload-{uuid.uuid4().hex}"
+            temp_path = f"/tmp/happ-upload-{uuid.uuid4().hex}"
             async with sftp.open(temp_path, "w") as remote_file:
                 await remote_file.write(content)
             await conn.run(
