@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: happ
+      POSTGRES_PASSWORD: happ
+      POSTGRES_DB: happ
+    # Внешний порт 5433 — чтобы не конфликтовать с локальным Postgres на :5432 (Windows)
+    ports:
+      - "5433:5432"
+    volumes:
+      - happ_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U happ -d happ"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  bot:
+    build:
+      context: ./backend-bot
+    env_file:
+      - ./backend-bot/.env
+    command: ["python", "-m", "app.main_bot"]
+    restart: unless-stopped
+    volumes:
+      - bot_data:/data
+      - bot_logs:/logs
+      - bot_cache:/cache
+
+  bot_worker:
+    build:
+      context: ./backend-bot
+    env_file:
+      - ./backend-bot/.env
+    command: ["python", "-m", "app.main_worker"]
+    restart: unless-stopped
+    volumes:
+      - bot_data:/data
+      - bot_logs:/logs
+      - bot_cache:/cache
+    ports:
+      - "127.0.0.1:8001:8080"
+
+volumes:
+  happ_pg_data:
+  bot_data:
+  bot_logs:
+  bot_cache:
