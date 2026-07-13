@@ -59,9 +59,11 @@ async def apply_verdict(
             reputation = PrefixReputation(prefix=run.prefix, provider=run.provider)
             session.add(reputation)
         if run.final_result == "success":
-            reputation.success_count += 1
+            # A freshly-created row has None counters until flush applies the
+            # column default, so coalesce before incrementing.
+            reputation.success_count = (reputation.success_count or 0) + 1
         else:
-            reputation.fail_count += 1
+            reputation.fail_count = (reputation.fail_count or 0) + 1
         reputation.last_result = run.final_result
         reputation.updated_at = utcnow()
 
