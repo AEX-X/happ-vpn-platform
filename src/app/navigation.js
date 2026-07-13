@@ -39,3 +39,12 @@ export function navigateTo(targetPage) {
 
     setState({ currentPage: targetPage });
 }
+
+// Deep-link support (e.g. the portfolio demo links to `#servers` to open on the
+// 3D globe). Leaves the app's default landing page unchanged otherwise.
+export function applyHashRoute() {
+    const hash = (window.location.hash || '').replace(/^#/, '');
+    if (PAGE_IDS.includes(hash)) {
+        navigateTo(hash);
+    }
+}

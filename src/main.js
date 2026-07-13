@@ -8,6 +8,7 @@ import { initSafeArea } from './app/safeArea.js';
 import { runBootstrap } from './app/bootstrap.js';
 import { initUiShell } from './app/uiShell.js';
 import { renderServerList } from './app/serverList.js';
+import { applyHashRoute } from './app/navigation.js';
 
 if (window.Telegram?.WebApp) {
     window.Telegram.WebApp.ready();
@@ -34,6 +35,8 @@ initUiShell();
     if (appEl) {
         initAppEvents(appEl);
     }
+
+    applyHashRoute();
 
     initReferralNexus(getState().referralCount);
 
