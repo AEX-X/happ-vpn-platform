@@ -1,7 +1,7 @@
 <p align="right"><a href="README.md">🇬🇧 English</a> · <b>🇷🇺 Русский</b></p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/AEX-302/happ-vpn-platform/main/assets/banner.png" alt="HAPP VPN — распределённая VPN-платформа" width="100%"/>
+  <img src="https://cdn.jsdelivr.net/gh/AEX-302/happ-vpn-platform@main/assets/banner.png" alt="HAPP VPN — распределённая VPN-платформа" width="100%"/>
 </p>
 
 <p align="center">
