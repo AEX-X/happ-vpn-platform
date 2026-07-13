@@ -1,0 +1,10 @@
+aiogram>=3.13.1
+aiosqlite>=0.20.0
+APScheduler>=3.10.4
+asyncssh>=2.14.2
+cryptography>=42.0.8
+fastapi>=0.115.0
+httpx>=0.27.2
+pydantic-settings>=2.6.0
+SQLAlchemy[asyncio]>=2.0.36
+uvicorn[standard]>=0.32.0

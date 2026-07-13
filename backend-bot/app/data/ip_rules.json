@@ -1,0 +1,16 @@
+{
+  "positive_cidrs": [
+    {"cidr": "158.160.0.0/16", "score": 70, "label": "green-like", "reason": "проверенное семейство Yandex Cloud"},
+    {"cidr": "51.250.0.0/17", "score": 35, "label": "yellow-like", "reason": "публичный диапазон Yandex Cloud"},
+    {"cidr": "84.201.128.0/18", "score": 35, "label": "yellow-like", "reason": "публичный диапазон Yandex Cloud"},
+    {"cidr": "89.169.128.0/18", "score": 35, "label": "yellow-like", "reason": "публичный диапазон Yandex Cloud"},
+    {"cidr": "130.193.32.0/19", "score": 35, "label": "yellow-like", "reason": "публичный диапазон Yandex Cloud"},
+    {"cidr": "178.154.192.0/18", "score": 35, "label": "yellow-like", "reason": "публичный диапазон Yandex Cloud"}
+  ],
+  "provider_keywords": [
+    {"keyword": "Yandex.Cloud", "score": 20, "label": "green-like"},
+    {"keyword": "Yandex Cloud", "score": 20, "label": "green-like"},
+    {"keyword": "Timeweb", "score": -20, "label": "red-like"},
+    {"keyword": "TIMEWEB", "score": -20, "label": "red-like"}
+  ]
+}
