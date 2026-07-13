@@ -1,37 +1,49 @@
-# HAPP VPN API (фаза 2, без Marzban)
+# Backend API
 
-Минимальный бекенд: SQLite или PostgreSQL, JWT, проверка Telegram `initData`, ответ `GET /api/me` из JSON-заглушки.
+> Part of **[HAPP VPN](../README.md)** — service ②.
 
-## Быстрый старт (SQLite, без Docker)
+A minimal FastAPI backend: verifies Telegram WebApp `initData`, issues a JWT, and
+serves `GET /api/me`. Storage is async SQLAlchemy over SQLite or PostgreSQL. The
+`/api/me` payload is contract-first (a JSON stub) so it can later be backed by real
+data (e.g. Marzban) without changing the API contract.
 
-1. Скопируй окружение: `cd backend` → `copy .env.example .env` (по умолчанию `sqlite+aiosqlite:///./happ_local.db`).
-2. `pip install -r requirements.txt`
-3. `python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001`  
-   (Порт **8001** — чтобы не пересекаться с занятым или зарезервированным **8000** на Windows; прокси Vite настроен на 8001.)
+## Run (SQLite, no Docker)
 
-В `.env`: `JWT_SECRET`, для фронта без Telegram — `HAPP_DEV_MODE=true`, `BOT_TOKEN` пустой.
+```bash
+cd backend
+cp .env.example .env          # then set a real JWT_SECRET, or HAPP_DEV_MODE=true for dev
+pip install -r requirements.txt
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
+```
 
-### Ошибка `WinError 10013` на порту 8000
+Port **8001** avoids the commonly reserved 8000 on Windows; the root `vite.config.js`
+proxy targets 8001. If port 8000 gives `WinError 10013`, that port is reserved/blocked —
+use another one and adjust the Vite proxy target.
 
-Значит система не даёт слушать этот порт (занят, исключённый диапазон Windows/Hyper-V, политика). Используй другой порт, например **8001** (как выше), и при необходимости поправь `target` в корневом `vite.config.js`.
+## Run (PostgreSQL via Docker)
 
-## Postgres (Docker)
+```bash
+docker compose up -d postgres        # from repo root; host port 5433 to avoid :5432 clashes
+# backend/.env:
+# DATABASE_URL=postgresql+asyncpg://happ:happ@127.0.0.1:5433/happ
+python scripts/check_pg.py           # connectivity check
+```
 
-Из корня репозитория: `docker compose up -d postgres`. Контейнер слушает **порт 5433** на хосте (чтобы не пересечься с уже установленным Postgres на `:5432`). В `backend/.env`: `DATABASE_URL=postgresql+asyncpg://happ:happ@127.0.0.1:5433/happ`.
+`database.py` sets `pool_pre_ping`, timeouts and `ssl=False` for the local container;
+`main.py` retries `create_all` a few times while the DB comes up.
 
-Проверка: `python scripts/test_pg.py` из папки `backend`.
+## Endpoints
 
-В `database.py` для Postgres заданы `pool_pre_ping`, таймауты и `ssl=False` для локального Docker. В `main.py` при старте несколько повторов `create_all`, если БД ещё поднимается.
+- `POST /api/auth/telegram` — body `{ "init_data": "..." }`. With `HAPP_DEV_MODE=true`
+  and an empty `init_data`, the dev frontend sends `{ "telegram_id": 1000000001 }`.
+- `GET /api/me` — header `Authorization: Bearer <token>`. snake_case payload shaped like
+  `app/data/me_stub.json` (the `ref_link` field is personalised per user).
 
-## Эндпоинты
+## Security notes
 
-- `POST /api/auth/telegram` — тело `{ "init_data": "..." }` или при `HAPP_DEV_MODE=true` и пустом `init_data` на фронте в dev уходит `{ "telegram_id": 1000000001 }`.
-- `GET /api/me` — заголовок `Authorization: Bearer <token>`. Ответ в формате snake_case, как в `app/data/me_stub.json` (поле `ref_link` подставляется под пользователя).
-
-## CORS
-
-`CORS_ORIGINS=*` для локалки. В проде укажи домен WebApp через запятую.
-
-## Дальше (Marzban)
-
-Заменить сборку тела `GET /api/me` в `stub_payload.py` на данные из БД и вызовы Marzban, не меняя контракт без необходимости.
+- `initData` HMAC is verified with the `WebAppData` key derivation and a constant-time
+  compare, plus an `auth_date` freshness check (replay protection).
+- The app **refuses to boot** with a placeholder/short `JWT_SECRET` unless `HAPP_DEV_MODE`
+  is on.
+- `HAPP_DEV_MODE` bypasses signature checks and must be **false** in production.
+- Set an explicit `CORS_ORIGINS` allow-list in production (not `*`).

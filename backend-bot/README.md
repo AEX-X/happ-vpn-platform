@@ -1,63 +1,56 @@
 # Probe Bot
 
-Локальный Telegram-бот для параллельной проверки серверов как mobile-entry кандидатов.
+> Part of **[HAPP VPN](../README.md)** — service ③ (the core).
 
-## Что умеет
+A Telegram bot + worker that provisions and stress-tests candidate servers as
+mobile-entry VPN endpoints.
 
-- Хранит профили серверов с SSH-доступом
-- Ставит в очередь один сервер, несколько серверов или целую группу
-- Поднимает на каждом целевом сервере временный стек `Xray + HAProxy + nftables + nginx`
-- Генерирует четыре raw JSON-профиля на каждый запуск:
-  - `mobile-vk.compat.json`
-  - `mobile-vk.pure.json`
-  - `mobile-max.compat.json`
-  - `mobile-max.pure.json`
-- Публикует эти файлы через HTTPS-distributor (Hiddify) на отдельном сервере
-- Позволяет вручную отметить результат мобильной проверки через Telegram
+## What it does
 
-## Запуск
+- Stores server profiles with SSH access (secrets encrypted at rest with Fernet).
+- Queues one server, several servers, or a whole group.
+- On each target, deploys a temporary **Xray + HAProxy + nftables + nginx** (Reality)
+  stack and verifies every component and the tunnel end-to-end.
+- Generates four raw client profiles per run:
+  `mobile-vk.compat.json`, `mobile-vk.pure.json`, `mobile-max.compat.json`,
+  `mobile-max.pure.json`.
+- Publishes them through an HTTPS distributor (Hiddify static) on a separate host.
+- Records a verdict and updates a per-IP-prefix reputation.
+- Lets an operator mark the mobile-check result from Telegram.
 
-1. Скопируй `.env.example` → `.env` и открой его
-2. Заполни:
-   - `BOT_TOKEN`
-   - `BOT_SECRET_KEY`
-   - `ADMIN_CHAT_IDS`
-   - SSH-доступ к венскому distributor-серверу
-   - `DISTRIBUTOR_STATIC_URL_PREFIX`, если secret/static path в Hiddify изменится
-3. Запусти Docker Desktop
-4. Выполни:
+## Run
 
 ```bash
-docker compose up --build bot bot_worker
+cp .env.example .env      # fill BOT_TOKEN, BOT_SECRET_KEY, ADMIN_CHAT_IDS, distributor SSH
+docker compose up --build bot bot_worker    # from the repo root
 ```
 
-## Сервисы
+Two services:
 
-- `bot`: Telegram-бот на long polling
-- `bot_worker`: исполнитель очереди и внутренний API на `127.0.0.1:8001`
+- `bot` — Telegram bot (long polling).
+- `bot_worker` — queue executor + internal API on `127.0.0.1:8001` (host side; the
+  container binds `:8080` and compose maps it to loopback only).
 
-## Важно
+## Important
 
-- Worker считает целевые серверы одноразовыми probe-хостами и перезаписывает на них `xray`, `haproxy`, `nginx`, `nftables` и sysctl-конфиги.
-- Используй `root` или пользователя с passwordless `sudo`.
-- Мобильный verdict остаётся ручным: запуск становится успешным, если хотя бы один из каналов `vk` или `max` реально заработал.
+- The worker treats target servers as **disposable probe hosts** and overwrites
+  `xray`, `haproxy`, `nginx`, `nftables` and sysctl configs on them. Use `root` or a
+  user with passwordless `sudo`.
+- The mobile verdict is a real success only if at least one of the `vk` / `max`
+  channels actually worked.
 
-## Android-автопроверка
+## Android auto-test (roadmap)
 
-В текущей конфигурации `MOBILE_AUTOTEST_ENABLED=false`, потому что телефона с SIM пока нет. Бот уже готов к будущему Android-этапу:
+`MOBILE_AUTOTEST_ENABLED=false` by default (no SIM hardware yet). The pipeline is
+already built for the automated stage:
 
-- после включения `MOBILE_AUTOTEST_ENABLED=true` worker будет автоматически ставить опубликованные проверки в Android-очередь;
-- Docker worker будет обращаться к `mobile-bridge` на Windows-хосте через `MOBILE_BRIDGE_URL`;
-- `mobile-bridge` будет управлять телефоном через ADB и передавать задания в Termux-agent;
-- Termux-agent будет запускать Xray с JSON-профилем и проверять выход через `api.ipify.org`.
+- with `MOBILE_AUTOTEST_ENABLED=true`, the worker queues published checks for Android;
+- the Docker worker reaches a Windows-host `mobile-bridge` via `MOBILE_BRIDGE_URL`;
+- the bridge drives the phone over ADB and forwards jobs to the Termux agent;
+- the agent runs Xray with the JSON profile and verifies egress via `api.ipify.org`.
 
-Команды:
+Operator commands: `/probe_status`, `/retry_mobile <run_key>`,
+`/manual_override <run_key> <ok|fail>`.
 
-- `/probe_status` — состояние автопроверки, bridge и Android-очереди;
-- `/retry_mobile <run_key>` — повторить мобильный этап для уже опубликованного запуска;
-- `/manual_override <run_key> <ok|fail>` — ручной итог, если Android временно недоступен.
-
-Код bridge и agent лежит рядом с bot-service:
-
-- `mobile-bridge/`
-- `mobile-probe-agent/`
+Bridge and agent code live alongside this service:
+[`mobile-bridge/`](../mobile-bridge/README.md) · [`mobile-probe-agent/`](../mobile-probe-agent/README.md).

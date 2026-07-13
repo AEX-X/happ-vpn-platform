@@ -26,7 +26,7 @@
 <p align="center">
   <a href="https://github.com/AEX-302/happ-vpn-platform/actions/workflows/ci.yml"><img src="https://github.com/AEX-302/happ-vpn-platform/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
   &nbsp;·&nbsp;
-  <a href="https://aex-302.github.io/happ-vpn-platform/"><b>🌐 Live demo — 3D-globe WebApp</b></a>
+  <a href="https://aex-302.github.io/happ-vpn-platform/#servers"><b>🌐 Live demo — 3D-globe WebApp</b></a>
 </p>
 
 ---
@@ -90,7 +90,7 @@ flowchart TB
 | ② | **Backend API** | [`backend/`](backend/) | FastAPI · async SQLAlchemy · JWT | Telegram `initData` auth, `/api/me`, SQLite/Postgres |
 | ③ | **Probe Bot** | [`backend-bot/`](backend-bot/) | aiogram · asyncssh · APScheduler | The core: SSH-deploys VPN stacks, tests protocols, records verdicts |
 | ④ | **Mobile Bridge** | [`mobile-bridge/`](mobile-bridge/) | FastAPI · ADB | Drives a physical Android phone from the host |
-| ⑤ | **Termux Agent** | [`mobile-probe-agent/`](mobile-probe-agent/) | FastAPI · Xray | On-phone agent that verifies egress over the mobile network |
+| ⑤ | **Mobile Probe Agent** | [`mobile-probe-agent/`](mobile-probe-agent/) | FastAPI · Xray | On-phone agent that verifies egress over the mobile network |
 
 Deep dive: **[ARCHITECTURE.md](ARCHITECTURE.md)** · protocol research: **[server-artifacts/](server-artifacts/README.md)**
 

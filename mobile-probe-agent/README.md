@@ -1,15 +1,19 @@
-# Mobile Probe Agent
+# Mobile Probe Agent (Termux)
 
-Android-side agent for Termux. It receives a JSON profile URL from `mobile-bridge`, starts Xray locally, and verifies traffic through the phone's mobile network.
+> Part of **[HAPP VPN](../README.md)** — service ⑤.
 
-## Что проверяется
+An Android-side agent for Termux. It receives a JSON-profile URL from
+[`mobile-bridge`](../mobile-bridge/README.md), starts Xray locally, and verifies that
+traffic actually leaves through the phone's **mobile** network.
 
-- JSON скачивается самим телефоном.
-- Xray запускается на телефоне.
-- Проверка идёт через локальный SOCKS `127.0.0.1:10808`.
-- `https://api.ipify.org` должен вернуть IP тестируемого сервера.
+## What it checks
 
-## Установка в Termux
+- The phone downloads the JSON profile itself.
+- Xray is started on the phone.
+- Traffic is checked through the local SOCKS proxy `127.0.0.1:10808`.
+- `https://api.ipify.org` must return the tested server's IP.
+
+## Install (in Termux)
 
 ```bash
 pkg update
@@ -21,12 +25,15 @@ cp .env.example .env
 uvicorn agent:app --host 127.0.0.1 --port 8765
 ```
 
-Нужно отдельно положить `xray` в `PATH` или прописать путь в `XRAY_BIN` внутри `.env`.
+Put `xray` on `PATH`, or set `XRAY_BIN` in `.env`.
 
-## Проверка с ПК
+## Verify
 
-После запуска `mobile-bridge`:
+On the phone (Termux), the agent's own health endpoint is on port **8765**:
 
-```powershell
-Invoke-WebRequest http://127.0.0.1:18764/health
+```bash
+curl http://127.0.0.1:8765/health
 ```
+
+From the PC, reach it through the bridge's `adb forward` (the bridge maps the agent
+port for you); the bridge's own health is on `18764`.

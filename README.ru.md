@@ -4,6 +4,23 @@
   <img src="assets/banner.svg" alt="HAPP VPN — распределённая VPN-платформа" width="100%"/>
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/FastAPI-async-009688?logo=fastapi&logoColor=white" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/aiogram-3-2CA5E0?logo=telegram&logoColor=white" alt="aiogram"/>
+  <img src="https://img.shields.io/badge/asyncssh-orchestration-1BA39C" alt="asyncssh"/>
+  <img src="https://img.shields.io/badge/Vite-WebApp-646CFF?logo=vite&logoColor=white" alt="Vite"/>
+  <img src="https://img.shields.io/badge/Xray%2FReality-XTLS-8B5CF6" alt="Xray Reality"/>
+  <img src="https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white" alt="Docker"/>
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT"/>
+</p>
+
+<p align="center">
+  <a href="https://github.com/AEX-302/happ-vpn-platform/actions/workflows/ci.yml"><img src="https://github.com/AEX-302/happ-vpn-platform/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
+  &nbsp;·&nbsp;
+  <a href="https://aex-302.github.io/happ-vpn-platform/#servers"><b>🌐 Живое демо — 3D-глобус WebApp</b></a>
+</p>
+
 <h1 align="center">HAPP VPN — распределённая VPN-платформа</h1>
 
 <p align="center">

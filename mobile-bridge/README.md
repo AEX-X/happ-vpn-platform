@@ -1,12 +1,14 @@
 # Mobile Bridge
 
-Windows-side bridge between Docker `bot_worker` and Android Termux agent.
+> Part of **[HAPP VPN](../README.md)** — service ④.
 
-## Назначение
+A Windows-host bridge between the Docker `bot_worker` and the Android Termux agent.
 
-`bot_worker` не должен напрямую управлять USB/ADB из Docker. Этот bridge запускается на Windows-хосте, видит телефон через `adb`, делает `adb forward` и проксирует задания в Android-agent.
+The worker must not drive USB/ADB from inside Docker, so this bridge runs on the
+Windows host, sees the phone over `adb`, sets up `adb forward`, and proxies jobs to
+the on-phone agent.
 
-## Запуск
+## Run
 
 ```powershell
 cd mobile-bridge
@@ -17,15 +19,14 @@ copy .env.example .env
 uvicorn app:app --host 127.0.0.1 --port 18764
 ```
 
-Перед запуском:
+Bind to `127.0.0.1` (loopback); only expose it deliberately. Before running:
 
-- установи Android Platform Tools;
-- включи USB debugging на Android;
-- подключи телефон по USB;
-- подтверди RSA fingerprint;
-- проверь `adb devices`.
+- install Android Platform Tools;
+- enable USB debugging on the phone and connect it over USB;
+- accept the RSA fingerprint prompt;
+- confirm `adb devices` lists the phone as `device`.
 
-Проверка:
+## Verify
 
 ```powershell
 Invoke-WebRequest http://127.0.0.1:18764/health
