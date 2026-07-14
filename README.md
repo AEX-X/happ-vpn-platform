@@ -169,3 +169,4 @@ sanitized examples. Never commit a real `.env`.
 ## 📄 License
 
 [MIT](LICENSE) · Русская версия README — [README.ru.md](README.ru.md)
+
