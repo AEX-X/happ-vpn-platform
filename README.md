@@ -1,7 +1,7 @@
 <p align="right"><b>🇬🇧 English</b> · <a href="README.ru.md">🇷🇺 Русский</a></p>
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/AEX-302/happ-vpn-platform@main/assets/banner.png" alt="HAPP VPN — Distributed VPN Platform" width="100%"/>
+  <img src="https://cdn.jsdelivr.net/gh/AEX-X/happ-vpn-platform@main/assets/banner.png" alt="HAPP VPN — Distributed VPN Platform" width="100%"/>
 </p>
 
 <h1 align="center">HAPP VPN — Distributed VPN Platform</h1>
@@ -24,9 +24,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/AEX-302/happ-vpn-platform/actions/workflows/ci.yml"><img src="https://github.com/AEX-302/happ-vpn-platform/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
+  <a href="https://github.com/AEX-X/happ-vpn-platform/actions/workflows/ci.yml"><img src="https://github.com/AEX-X/happ-vpn-platform/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
   &nbsp;·&nbsp;
-  <a href="https://aex-302.github.io/happ-vpn-platform/#servers"><b>🌐 Live demo — 3D-globe WebApp</b></a>
+  <a href="https://aex-x.github.io/happ-vpn-platform/#servers"><b>🌐 Live demo — 3D-globe WebApp</b></a>
 </p>
 
 ---

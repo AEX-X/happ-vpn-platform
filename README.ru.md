@@ -1,7 +1,7 @@
 <p align="right"><a href="README.md">🇬🇧 English</a> · <b>🇷🇺 Русский</b></p>
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/AEX-302/happ-vpn-platform@main/assets/banner.png" alt="HAPP VPN — распределённая VPN-платформа" width="100%"/>
+  <img src="https://cdn.jsdelivr.net/gh/AEX-X/happ-vpn-platform@main/assets/banner.png" alt="HAPP VPN — распределённая VPN-платформа" width="100%"/>
 </p>
 
 <p align="center">
@@ -16,9 +16,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/AEX-302/happ-vpn-platform/actions/workflows/ci.yml"><img src="https://github.com/AEX-302/happ-vpn-platform/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
+  <a href="https://github.com/AEX-X/happ-vpn-platform/actions/workflows/ci.yml"><img src="https://github.com/AEX-X/happ-vpn-platform/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
   &nbsp;·&nbsp;
-  <a href="https://aex-302.github.io/happ-vpn-platform/#servers"><b>🌐 Живое демо — 3D-глобус WebApp</b></a>
+  <a href="https://aex-x.github.io/happ-vpn-platform/#servers"><b>🌐 Живое демо — 3D-глобус WebApp</b></a>
 </p>
 
 <h1 align="center">HAPP VPN — распределённая VPN-платформа</h1>
